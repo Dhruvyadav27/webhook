@@ -47,6 +47,7 @@ One `Event` fans out into many `Delivery` records (one per endpoint), and each `
 | GET | `/endpoints` | List endpoints (secret not included) |
 | GET | `/endpoints/{id}` | Get one endpoint. `404` if not found |
 | PATCH | `/endpoints/{id}/disable` | Stop sending events to an endpoint |
+| POST | `/events` | Publish an event and fan it out to all active endpoints |
 
 **Example**
 
@@ -88,7 +89,7 @@ Errors use a consistent format:
 
 - [x] Project setup, PostgreSQL, Flyway migrations
 - [x] Endpoint management API with validation and error handling
-- [ ] Event publish and fan-out
+- [x] Event publish and fan-out
 - [ ] HMAC signing and HTTP client
 - [ ] Background worker with retry and backoff
 - [ ] Hardening: concurrency safety, SSRF protection, delivery history API, tests
@@ -101,10 +102,10 @@ Errors use a consistent format:
 2. Set the database password
    ```bash
    # Windows
-   setx DB_PASSWORD "your_password"
+   setx DB_PASSWORD "#Dhruv@027$"
 
    # Mac / Linux
-   export DB_PASSWORD="your_password"
+   export DB_PASSWORD="#Dhruv@027$"
    ```
 3. Start the app
    ```bash
@@ -115,4 +116,4 @@ Flyway creates all tables on the first run. The API is available at `http://loca
 
 ## Author
 
-**Dhruv**: [GitHub](https://github.com/your-username) · [LinkedIn](https://linkedin.com/in/your-profile)
+**Dhruv**: [GitHub](https://github.com/dhruvyadav27) · [LinkedIn](https://linkedin.com/in/your-profile)
